@@ -310,6 +310,16 @@ static int clear(knot_db_txn_t *txn)
 		return lmdb_error_to_knot(ret);
 	}
 
+	int knot_ret = txn_commit(txn);
+	if (knot_ret != KNOT_EOK) {
+		return knot_ret;
+	}
+
+	knot_ret = txn_begin(txn->db, txn, 0); // RW transaction has no flag.
+	if (knot_ret != KNOT_EOK) {
+		return knot_ret;
+	}
+
 	return KNOT_EOK;
 }
 
